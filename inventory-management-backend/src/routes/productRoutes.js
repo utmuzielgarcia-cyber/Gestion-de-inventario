@@ -10,13 +10,13 @@ import { authMiddleware } from '../middleware/auth.js';
 
 const router = express.Router();
 
-// Todas las rutas requieren autenticación
-router.use(authMiddleware);
-
+// Rutas públicas (solo lectura)
 router.get('/', getAllProducts);
 router.get('/:id', getProductById);
-router.post('/', createProduct);
-router.put('/:id', updateProduct);
-router.delete('/:id', deleteProduct);
+
+// Rutas protegidas (requieren autenticación)
+router.post('/', authMiddleware, createProduct);
+router.put('/:id', authMiddleware, updateProduct);
+router.delete('/:id', authMiddleware, deleteProduct);
 
 export default router;
